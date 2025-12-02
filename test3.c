@@ -84,20 +84,17 @@ void deep() {
 }
 
 int main() {
-    char *msg = get_message();
-    printf("%s\n", msg);
-
-    print_len(NULL);
-    copy_user("THIS_IS_TOO_LONG!!!!");
-    process_data(8);
-    test_double_free();
-    uninitialized_usage();
-    read_input();
-    realloc_bug();
-    use_after_free_simple();
-    deep();
-
+    // Read user input
+    char input[20];
+    printf("Enter text: ");
+    fgets(input, sizeof(input), stdin);
+    input[strcspn(input, "\n")] = 0;
+    
+    
+    copy_user(input);           
+    deep_copy(input);          
+    process_data(atoi(input));  
+    
     return 0;
 }
-
 
